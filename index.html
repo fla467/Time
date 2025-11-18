@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Timer Game</title>
+<style>
+    body {
+        margin: 0;
+        background: #111; /* DARK MODE DEFAULT */
+        color: white;
+        font-family: Arial, sans-serif;
+        transition: background 0.4s, color 0.4s;
+    }
+
+    .topBar {
+        width: 100%;
+        background: #222; /* DARK MODE DEFAULT */
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s;
+    }
+
+    #timeBox {
+        padding: 10px 20px;
+        background: #222; /* DARK MODE DEFAULT */
+        border-radius: 10px;
+        font-size: 22px;
+        transition: background 0.3s;
+    }
+
+    .shopBtn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 10px;
+        background: #222; /* DARK MODE DEFAULT BUTTONS */
+        color: white;
+        margin-left: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .pauseBtn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 8px 14px;
+        font-size: 16px;
+        background: #444;
+        color: white;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #pauseMenu {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        background: rgba(0,0,0,0.8);
+        padding: 30px;
+        border-radius: 20px;
+        display: none;
+        text-align: center;
+        color: white;
+    }
+
+    #pauseMenu button {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: none;
+        background: #666;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<button class="pauseBtn" onclick="openPause()">Pause</button>
+
+<div class="topBar" id="topBar">
+    <div id="timeBox">Time: 0</div>
+    <div>
+        <button class="shopBtn" id="addTimeBtn" onclick="buyTime()">+20–30 Time</button>
+        <button class="shopBtn" id="extraSecBtn" onclick="buyExtra()">+1 Extra Seconds</button>
+    </div>
+</div>
+
+<div id="pauseMenu">
+    <h2>Paused</h2>
+    <button onclick="closePause()">Unpause</button><br>
+    <button onclick="toggleTheme()">Toggle Light/Dark</button>
+</div>
+
+<script>
+let time = 0;
+let extraRate = 0;
+let darkMode = true; // ✅ STARTS IN DARK MODE
+
+setInterval(() => {
+    time += 1 + extraRate;
+    document.getElementById("timeBox").innerText = "Time: " + time;
+}, 1000);
+
+function buyTime() {
+    let add = Math.floor(Math.random() * 11) + 20;
+    time += add;
+}
+
+function buyExtra() {
+    extraRate += 1;
+}
+
+function openPause() {
+    document.getElementById("pauseMenu").style.display = "block";
+}
+
+function closePause() {
+    document.getElementById("pauseMenu").style.display = "none";
+}
+
+function toggleTheme() {
+    darkMode = !darkMode;
+
+    const body = document.body;
+    const bar = document.getElementById("topBar");
+    const timeBox = document.getElementById("timeBox");
+    const btn1 = document.getElementById("addTimeBtn");
+    const btn2 = document.getElementById("extraSecBtn");
+
+    if (darkMode) {
+        body.style.background = "#111";
+        body.style.color = "white";
+
+        bar.style.background = "#222";
+        timeBox.style.background = "#222";
+        btn1.style.background = "#222";
+        btn2.style.background = "#222";
+        btn1.style.color = "white";
+        btn2.style.color = "white";
+    } else {
+        body.style.background = "#eee";
+        body.style.color = "black";
+
+        bar.style.background = "gray";
+        timeBox.style.background = "gray";
+        btn1.style.background = "gray";
+        btn2.style.background = "gray";
+        btn1.style.color = "black";
+        btn2.style.color = "black";
+    }
+}
+</script>
+
+</body>
+</html>
